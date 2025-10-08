@@ -1,0 +1,48 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "label"
+    },
+    {
+      "name": "location_permission_reason",
+      "value": "Location information is required for nearby places."
+    },
+    {
+      "name": "app_name",
+      "value": "label"
+    },
+    {
+      "name": "location",
+      "value": "Location:"
+    },
+    {
+      "name": "button_try",
+      "value": "Try again"
+    },
+    {
+      "name": "button_accept",
+      "value": "Accept \uD83D\uDC4D"
+    },
+    {
+      "name": "nearby_places",
+      "value": "Nearby places:"
+    },
+    {
+      "name": "accept_icon",
+      "value": "✓"
+    },
+    {
+      "name": "deny_icon",
+      "value": "✗"
+    }
+  ]
+}
