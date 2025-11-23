@@ -19,7 +19,7 @@ export class LocationService {
     return false;
   }
 
-  static async getCurrentLocationSafe(): Promise<mapCommon.LatLng> {
+  static async getCurrentLocationSafe(cntx :Context): Promise<mapCommon.LatLng> {
     const fallbackLocation: mapCommon.LatLng = {
       latitude: 38.447967,
       longitude: 27.179380
@@ -29,7 +29,7 @@ export class LocationService {
     const granted = await service.checkPermissions();
     if (!granted) {
       console.warn('Location permission not granted. Requesting now...');
-      LocationService.requestPermissions();
+      LocationService.requestPermissions(cntx);
       return fallbackLocation;
     }
 
@@ -46,9 +46,9 @@ export class LocationService {
     }
   }
 
-  static requestPermissions(): void {
+  static requestPermissions(cntx :Context): void {
     const atManager = abilityAccessCtrl.createAtManager();
-    atManager.requestPermissionsFromUser(getContext() as common.UIAbilityContext, [
+    atManager.requestPermissionsFromUser(cntx, [
       'ohos.permission.LOCATION',
       'ohos.permission.APPROXIMATELY_LOCATION'
     ])

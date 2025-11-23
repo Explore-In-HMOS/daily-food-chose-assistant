@@ -1,6 +1,5 @@
 // PermissionManager.ts
-import { abilityAccessCtrl, bundleManager, common } from '@kit.AbilityKit';
-import type { Permissions } from '@kit.AbilityKit';
+import { Permissions, abilityAccessCtrl, bundleManager, common } from '@kit.AbilityKit';
 
 export class PermissionType {
   static readonly MIC: Permissions = 'ohos.permission.MICROPHONE';

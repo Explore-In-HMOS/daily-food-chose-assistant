@@ -1,22 +1,22 @@
-import { common } from '@kit.AbilityKit'
+import { common, Context } from '@kit.AbilityKit'
 import { preferences } from '@kit.ArkData';
 
 let dataPreferences: preferences.Preferences | null = null;
 
 export default class PreferencesUtils {
-  static getPreferences() {
-    throw new Error('Method not implemented.');
+  private cntx :Context
+
+  constructor(cntx :Context) {
+    this.cntx = cntx
   }
-  private context = getContext(this) as common.UIAbilityContext
 
   public getPreferences() {
     try {
       let options: preferences.Options = {
         name: 'myStore'
       };
-      dataPreferences = preferences.getPreferencesSync(this.context, options);
-      console.info('success getPreferences' + dataPreferences)
-
+      dataPreferences = preferences.getPreferencesSync(this.cntx, options);
+      console.info(`success getPreferences ${dataPreferences}`)
     } catch (error) {
       console.info('error  getPreferences')
       console.error('error  getPreferences')
@@ -46,7 +46,7 @@ export default class PreferencesUtils {
     let value: preferences.ValueType | undefined = undefined;
     try {
       value = dataPreferences!!.getSync(key, defValue);
-      console.info('success read ' + value)
+      console.info(`success read ${value}`)
 
     } catch (error) {
       console.info('error  getPreferences read')

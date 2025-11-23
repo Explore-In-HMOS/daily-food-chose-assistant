@@ -6,6 +6,9 @@ import Logger from '../utils/Logger';
 
 @ObservedV2
 export default class IndexViewModel {
+
+  private cntx :Context
+
   @Trace infoList: (string | Resource) [] = [];
   @Trace selectedPlace: string = 'Finding food options...'
   @Trace currentPlace: string = ''
@@ -23,6 +26,10 @@ export default class IndexViewModel {
     new Restaurant('Steak Supreme', 'Steakhouse', 4),
     new Restaurant('Green Garden', 'Vegetarian', 4)
   ];
+
+  constructor(cntx :Context) {
+    this.cntx = cntx
+  }
 
   public async fetchData() {
 
@@ -75,7 +82,7 @@ export default class IndexViewModel {
   }
 
   public async fetchCurrentLocation() {
-    this.currentLocation = await LocationService.getCurrentLocationSafe()
+    this.currentLocation = await LocationService.getCurrentLocationSafe(this.cntx)
   }
 
   public resetChoses() {

@@ -1,5 +1,4 @@
 // SplashPage.ets
-import router from '@ohos.router';
 
 @Entry
 @Component
@@ -8,6 +7,8 @@ struct SplashPage {
   @State opacityNumber: number = 0
   @State textOpacity: number = 0
   @State rotation: number = 0
+  pathStack: NavPathStack = new NavPathStack()
+
 
   aboutToAppear() {
     // Start the splash animation sequence
@@ -44,69 +45,74 @@ struct SplashPage {
       })
     }, 800)
 
-    // Step 4: Navigate to main page after 3 seconds
+    // Step 4: Navigate to main page after 2 seconds
     setTimeout(() => {
-      router.replaceUrl({
-        url: 'pages/HomePage'
-      })
-    }, 3000)
+      this.pathStack.pushPathByName('HomePage', null)
+    }, 2000)
   }
 
   build() {
-    Column() {
-      // App Logo/Icon with animations
+    Navigation(this.pathStack) {
       Column() {
-        Image($r('app.media.startIcon'))
-          .width(120)
-          .height(120)
-          .scale({ x: this.scaleNumber, y: this.scaleNumber })
-          .opacity(this.opacityNumber)
-          .margin({ top: 20 })
-          .rotate({ x: 0, y: 0, z: 1, angle: this.rotation })
+        // App Logo/Icon with animations
+        Column() {
+          Image($r('app.media.startIcon'))
+            .width(120)
+            .height(120)
+            .scale({ x: this.scaleNumber, y: this.scaleNumber })
+            .opacity(this.opacityNumber)
+            .margin({ top: 20 })
+            .rotate({ x: 0, y: 0, z: 1, angle: this.rotation })
 
-        // Animated circles around the logo
-        Stack() {
-          Circle({ width: 140, height: 140 })
-            .fill(Color.White)
-            .opacity(0.1)
-            .scale({ x: this.scaleNumber * 1.2, y: this.scaleNumber * 1.2 })
+          // Animated circles around the logo
+          Stack() {
+            Circle({ width: 140, height: 140 })
+              .fill(Color.White)
+              .opacity(0.1)
+              .scale({ x: this.scaleNumber * 1.2, y: this.scaleNumber * 1.2 })
 
-          Circle({ width: 160, height: 160 })
-            .fill(Color.White)
-            .opacity(0.05)
-            .scale({ x: this.scaleNumber * 1.4, y: this.scaleNumber * 1.4 })
+            Circle({ width: 160, height: 160 })
+              .fill(Color.White)
+              .opacity(0.05)
+              .scale({ x: this.scaleNumber * 1.4, y: this.scaleNumber * 1.4 })
+          }
+          .margin({ top: 10 })
         }
-        .margin({ top: 10 })
+        .margin({ bottom: 40 })
+
+        // App Name with fade animation
+        Text($r('app.string.app_name'))
+          .fontSize(28)
+          .fontWeight(FontWeight.Bold)
+          .fontColor(Color.White)
+          .opacity(this.textOpacity)
+          .margin({ bottom: 10 })
+
+        // Tagline with staggered animation
+        Text('Your Smart Food Companion')
+          .fontSize(16)
+          .fontColor(Color.White)
+          .opacity(this.textOpacity)
+          .margin({ bottom: 30 })
+
+        // Loading indicator
+        LoadingProgress()
+          .color(Color.White)
+          .width(40)
+          .height(40)
+          .opacity(this.textOpacity)
+
       }
-      .margin({ bottom: 40 })
-
-      // App Name with fade animation
-      Text('FoodChoseAssistant')
-        .fontSize(28)
-        .fontWeight(FontWeight.Bold)
-        .fontColor(Color.White)
-        .opacity(this.textOpacity)
-        .margin({ bottom: 10 })
-
-      // Tagline with staggered animation
-      Text('Your Smart Food Companion')
-        .fontSize(16)
-        .fontColor(Color.White)
-        .opacity(this.textOpacity)
-        .margin({ bottom: 30 })
-
-      // Loading indicator
-      LoadingProgress()
-        .color(Color.White)
-        .width(40)
-        .height(40)
-        .opacity(this.textOpacity)
-
+      .width('100%')
+      .height('100%')
+      .backgroundColor($r('app.color.primary'))
+      .backgroundBlurStyle(BlurStyle.Thin)
     }
+    .hideNavBar(true)
     .width('100%')
     .height('100%')
-    .justifyContent(FlexAlign.Center)
     .backgroundColor($r('app.color.primary'))
     .backgroundBlurStyle(BlurStyle.Thin)
+
   }
 }
