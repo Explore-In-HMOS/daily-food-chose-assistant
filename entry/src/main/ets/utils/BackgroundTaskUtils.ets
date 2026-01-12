@@ -37,7 +37,7 @@ export default class BackgroundTaskUtils {
         abilityName: 'EntryAbility',
         uri: 'pages/HomePage'
       },
-      ringDuration: 3,
+      ringDuration: 3
     };
 
     Logger.info(`Publishing reminder with ID: ${this.notificationId}`);

@@ -39,7 +39,6 @@ export default class IndexViewModel {
     await this.getMyPlace(this.currentLocation.latitude, this.currentLocation.longitude)
     await this.loadRestaurants(this.currentLocation.latitude, this.currentLocation.longitude)
     this.selectedPlace = await this.generateRecommendation()
-    Logger.info(':::::::' + this.selectedPlace)
   }
 
   async loadRestaurants(lat: number, lng: number) {

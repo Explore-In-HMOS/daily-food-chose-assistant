@@ -1,4 +1,5 @@
 // SplashPage.ets
+import { common } from '@kit.AbilityKit'
 
 @Entry
 @Component
@@ -8,7 +9,7 @@ struct SplashPage {
   @State textOpacity: number = 0
   @State rotation: number = 0
   pathStack: NavPathStack = new NavPathStack()
-
+  private context = this.getUIContext();
 
   aboutToAppear() {
     // Start the splash animation sequence
@@ -17,7 +18,7 @@ struct SplashPage {
 
   startSplashAnimation() {
     // Step 1: Logo scale and fade in animation
-    animateTo({
+    this.context.animateTo({
       duration: 800,
       curve: Curve.EaseOut
     }, () => {
@@ -27,7 +28,7 @@ struct SplashPage {
 
     // Step 2: Text fade in animation with delay
     setTimeout(() => {
-      animateTo({
+      this.context.animateTo({
         duration: 600,
         curve: Curve.EaseIn
       }, () => {
@@ -37,7 +38,7 @@ struct SplashPage {
 
     // Step 3: Rotation and bounce effect
     setTimeout(() => {
-      animateTo({
+      this.context.animateTo({
         duration: 400,
         curve: Curve.EaseOut
       }, () => {

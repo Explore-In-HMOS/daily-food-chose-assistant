@@ -1,6 +1,6 @@
 {
   "app": {
-    "bundleName": "com.hmosdemos.dailyfoodchoseassistant",
+    "bundleName": "com.hmosdemos.wearable.dailyfoodchoseassistant",
     "vendor": "hmosdemos",
     "versionCode": 1000000,
     "versionName": "1.0.0",

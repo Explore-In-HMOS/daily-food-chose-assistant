@@ -120,9 +120,7 @@ struct Index {
       .defaultFocus(true)
       .backgroundColor($r('app.color.primary'))
       .onKeyEvent((event) => {
-        Logger.info(':::KeyCode:'+ event.type)
         if ((event.keyCode === KeyCode.KEYCODE_ENTER) && (event.type === KeyType.Down)) {
-          Logger.info('::::: dot')
           this.vibrate({
             type: 'time',
             duration: 500
@@ -131,7 +129,6 @@ struct Index {
           this.showAcceptAnimation = true
           return true
         } else if ((event.keyCode === KeyCode.KEYCODE_TAB) && (event.type === KeyType.Down)) {
-          Logger.info('::::: dash')
           this.vibrate({
             type: 'time',
             duration: 500

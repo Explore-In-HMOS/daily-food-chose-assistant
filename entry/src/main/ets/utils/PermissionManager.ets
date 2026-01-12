@@ -11,7 +11,7 @@ export class PermissionType {
 
 export enum PermissionResult {
   Granted = 'GRANTED',
-  Denied = 'DENIED',
+  Denied = 'DENIED'
 }
 
 export type OnePerm = string | Permissions;
